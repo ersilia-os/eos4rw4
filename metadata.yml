@@ -43,13 +43,13 @@ License: MIT
 Contributor: GemmaTuron
 Incorporation Date: '2025-11-29'
 Last Packaging Date: '2026-11-19'
-Release: v2.1.0
+Release: v1.0.0
 S3: https://ersilia-models-zipped.s3.eu-central-1.amazonaws.com/eos4rw4.zip
 DockerHub: https://hub.docker.com/r/ersiliaos/eos4rw4
 Docker Architecture:
   - AMD64
   - ARM64
-Apptainer: https://models-sif.s3.eu-north-1.amazonaws.com/eos4rw4_v2.sif
+Apptainer: https://models-sif.s3.eu-north-1.amazonaws.com/eos4rw4_v1.sif
 Model Size: 1101.0
 Environment Size: 731.0
 Image Size: 656.78
