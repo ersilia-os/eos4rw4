@@ -1,0 +1,54 @@
+{
+  "eos_id": "eos4rw4",
+  "slug": "cddd-onnx",
+  "task": "Representation",
+  "subtask": "Featurization",
+  "status": "pointers_only",
+  "caveat": "Trained on about 72 million compounds from ZINC and PubChem. The cleaned list was never published, so both links go to the source databases. The paper says ZINC15, but the first author later wrote on GitHub that it was the much smaller ZINC12.",
+  "licence_note": "The October 2026 record had one entry for ZINC and PubChem together, with NOASSERTION. Both entries here keep that value.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "libraries": [
+    {
+      "name": "cddd-pretraining-zinc12",
+      "status": "pointer",
+      "dataset_role": "self-supervised-pretraining",
+      "dataset": "ZINC12, the ZINC part of the CDDD pretraining set (the paper says ZINC15); subset and download date not given",
+      "label_type": "continuous",
+      "label_rule": "7 RDKit properties per molecule, standardised: MolLogP, MolMR, BalabanJ, NumHAcceptors, NumHDonors, NumValenceElectrons, TPSA. They are a side task; the main task is to rewrite a SMILES as its canonical SMILES",
+      "label_origin": "computed",
+      "reason_code": "not_released",
+      "reason": "The authors did not publish their merged and filtered list. The link is to ZINC12, a public database of about 35 million purchasable compounds (ZINC wiki).",
+      "dataset_url": "https://wiki.docking.org/index.php/ZINC12",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "unrecorded",
+      "evidence": "Winter et al. 2019 (PMC6368215), section 2.3: ZINC15 and PubChem were merged, deduplicated and filtered to approximately 72 million compounds; first author's reply of 2019-09-13 in https://github.com/jrwnter/cddd/issues/7: the paper names the wrong ZINC version and the set used was 'the much smaller ZINC12'; num_features 7 in hparams.json of the authors' released model; property names in cddd/preprocessing.py",
+      "confidence": "medium",
+      "note": "The 72 million compounds are ZINC and PubChem together; the share of each is not reported. The author recalled about 40 million for ZINC12, without being sure. Salts and stereochemistry were removed, and compounds of the evaluation sets were left out. A validation file was held out; its size is not reported. The paper lists 9 properties, but the released model has 7."
+    },
+    {
+      "name": "cddd-pretraining-pubchem",
+      "status": "pointer",
+      "dataset_role": "self-supervised-pretraining",
+      "dataset": "PubChem Compound, the PubChem part of the CDDD pretraining set; download date not given (2018 or earlier)",
+      "label_type": "continuous",
+      "label_rule": "7 RDKit properties per molecule, standardised: MolLogP, MolMR, BalabanJ, NumHAcceptors, NumHDonors, NumValenceElectrons, TPSA. They are a side task; the main task is to rewrite a SMILES as its canonical SMILES",
+      "label_origin": "computed",
+      "reason_code": "not_released",
+      "reason": "The authors did not publish their merged and filtered list. The link is to PubChem, a public database of 96.5 million structures in August 2018.",
+      "dataset_url": "https://ftp.ncbi.nlm.nih.gov/pubchem/Compound/",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "unrecorded",
+      "evidence": "Winter et al. 2019 (PMC6368215), section 2.3; size of PubChem in August 2018 from Kim et al. 2019 (PMC6324075); no training file in github.com/jrwnter/cddd or its history, only the file name pretrain_dataset.tfrecords; num_features 7 in hparams.json of the authors' released model",
+      "confidence": "high",
+      "note": "The 72 million compounds are ZINC and PubChem together, with the same cleaning, held-out compounds and properties as cddd-pretraining-zinc12. PubChem changes every day, so today's files are not the ones the model saw."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and provenance.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-24"
+  }
+}
